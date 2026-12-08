@@ -1,8 +1,10 @@
 // Shared by background (importScripts), popup and options (<script>).
 // One answer for the whole browser: it follows the user to every tab until cleared.
 const STATE_KEY = "answerState";
+// The server address is built in: the user only enters the token.
+const SERVER_URL = "https://denys.tail13e9fa.ts.net";
 const DEFAULTS = {
-  serverUrl: "http://localhost:8787",
+  serverOverride: "",   // optional, from "Додатково" in the options; empty = SERVER_URL
   token: "",
   defaultPrompt: "Розв'яжи задачу на цій сторінці. Дай готову відповідь.",
   opacity: 0.22,        // passive overlay opacity, 0..1
@@ -12,13 +14,20 @@ const DEFAULTS = {
   maxWidth: 420         // px
 };
 
-// serverUrl may hold several addresses (one per line or comma-separated): home LAN first, Tailscale second.
+// Addresses to try: the optional override (one or more, space/comma/newline separated) or the built-in one.
 function serverList(s) {
-  return String(s.serverUrl || "").split(/[\s,]+/).map((u) => u.trim().replace(/\/+$/, "")).filter(Boolean);
+  const own = String(s.serverOverride || "").split(/[\s,]+/).map((u) => u.trim().replace(/\/+$/, "")).filter(Boolean);
+  return own.length ? own : [SERVER_URL];
+}
+
+// Pasted token: drop spaces, quotes and a leading "Bearer".
+function cleanToken(t) {
+  return String(t || "").replace(/^\s*bearer\s+/i, "").replace(/["'\s]/g, "");
 }
 
 // Returns the first address that answers /health within timeoutMs, trying the last working one first.
-async function pickServer(s, preferred, timeoutMs = 3000) {
+// 8 s: the first TLS handshake over a phone hotspot can take a few seconds.
+async function pickServer(s, preferred, timeoutMs = 8000) {
   const list = serverList(s);
   const order = preferred && list.includes(preferred) ? [preferred, ...list.filter((u) => u !== preferred)] : list;
   const report = [];
@@ -30,7 +39,7 @@ async function pickServer(s, preferred, timeoutMs = 3000) {
       });
       const d = await r.json().catch(() => ({}));
       if (r.ok) return { url, info: d, report };
-      report.push(`${url}: ${r.status} ${d.error || ""}`.trim());
+      report.push(r.status === 401 ? "сервер працює, але токен невірний" : `${url}: ${r.status} ${d.error || ""}`.trim());
     } catch (e) {
       report.push(`${url}: ${e.name === "TimeoutError" ? "немає відповіді" : e.message}`);
     }

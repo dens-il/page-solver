@@ -248,7 +248,8 @@ async function collectPage(tabId) {
 async function solve(tabId, prompt) {
   const s = await getSettings();
   if (!s.token) {
-    await setState(tabId, { status: "error", text: "Вкажи адресу сервера і токен у налаштуваннях розширення." });
+    await setState(tabId, { status: "error", text: "Немає токена: відкрий налаштування розширення і встав токен." });
+    chrome.runtime.openOptionsPage();
     return;
   }
   const reqId = Date.now() + Math.random();
@@ -532,6 +533,12 @@ async function restoreCarry() {
   const st = carry.keep[STATE_KEY];
   if (tabId && st) await paint(tabId, st, `оновлено до v${chrome.runtime.getManifest().version}`);
 }
+
+// First install (or an update on a PC that never got a token): open the options page with the token field.
+chrome.runtime.onInstalled.addListener(async () => {
+  const { token } = await chrome.storage.local.get("token");
+  if (!token) chrome.runtime.openOptionsPage();
+});
 
 chrome.alarms.onAlarm.addListener((a) => { if (a.name === "update-check") checkForUpdate(); });
 chrome.alarms.get("update-check").then((a) => {

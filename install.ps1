@@ -76,7 +76,8 @@ Say ""
 Say "First time in this browser:" Cyan
 Say "  1. On the extensions page turn on 'Developer mode'."
 Say "  2. 'Load unpacked' -> paste the folder path (Ctrl+V) -> Select folder."
-Say "  3. Extension Details -> Extension options: server addresses and token."
+Say "  3. A settings tab opens by itself: paste your token -> 'Save and check' (green = ready)."
+Say "     The server address is built in, nothing else to enter."
 $pages = @()
 if ($Browser -in "chrome", "both") { $pages += , @("chrome", "chrome://extensions") }
 if ($Browser -in "edge", "both") { $pages += , @("msedge", "edge://extensions") }

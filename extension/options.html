@@ -11,43 +11,54 @@
   .row { display: flex; gap: 10px; align-items: center; }
   .note { color: #777; font-size: 12px; font-weight: normal; }
   button { font: inherit; padding: 6px 14px; margin-top: 18px; cursor: pointer; }
-  #msg { margin-left: 10px; }
+  #msg { display: block; margin-top: 10px; white-space: pre-line; }
+  .main { padding: 16px; border: 1px solid #ccc; border-radius: 8px; }
+  .main label { margin-top: 0; font-size: 16px; }
+  .main input { font-size: 16px; padding: 8px; }
+  #connect { font-size: 15px; padding: 8px 18px; }
+  details { margin-top: 28px; }
+  summary { cursor: pointer; color: #555; }
 </style>
 </head>
 <body>
   <h2>Page Solver</h2>
 
-  <label>Адреси сервера <span class="note">— по одній на рядок; береться перша, що відповідає.
-    Спершу домашня (http://192.168.0.194:8787), другим рядком — Tailscale (http://100.x.x.x:8787)</span></label>
-  <textarea id="serverUrl" style="min-height:48px"></textarea>
-
-  <label>Токен <span class="note">— той самий SOLVER_TOKEN, що на сервері</span></label>
-  <input type="password" id="token">
-
-  <label>Промт за замовчуванням <span class="note">(Alt+Q)</span></label>
-  <textarea id="defaultPrompt"></textarea>
-
-  <label>Прозорість тексту: <span id="opacityVal"></span></label>
-  <input type="range" id="opacity" min="0" max="1" step="0.01">
-
-  <div class="row">
-    <div style="flex:1"><label>Розмір шрифту, px</label><input type="text" id="fontSize"></div>
-    <div style="flex:1"><label>Колір тексту</label><input type="color" id="color"></div>
-  </div>
-  <div class="row">
-    <div style="flex:1"><label>Кут екрана</label>
-      <select id="corner">
-        <option value="bottom-right">знизу праворуч</option>
-        <option value="bottom-left">знизу ліворуч</option>
-        <option value="top-right">згори праворуч</option>
-        <option value="top-left">згори ліворуч</option>
-      </select></div>
-    <div style="flex:1"><label>Ширина, px</label><input type="text" id="maxWidth"></div>
+  <div class="main">
+    <label for="token">Токен доступу</label>
+    <input type="password" id="token" autocomplete="off" placeholder="встав токен сюди">
+    <button id="connect">Зберегти і перевірити</button>
+    <span id="msg"></span>
   </div>
 
-  <button id="save">Зберегти</button>
-  <button id="test">Перевірити зв'язок</button>
-  <span id="msg"></span>
+  <details>
+    <summary>Додатково</summary>
+
+    <label>Промт за замовчуванням <span class="note">(Alt+Q)</span></label>
+    <textarea id="defaultPrompt"></textarea>
+
+    <label>Прозорість тексту: <span id="opacityVal"></span></label>
+    <input type="range" id="opacity" min="0" max="1" step="0.01">
+
+    <div class="row">
+      <div style="flex:1"><label>Розмір шрифту, px</label><input type="text" id="fontSize"></div>
+      <div style="flex:1"><label>Колір тексту</label><input type="color" id="color"></div>
+    </div>
+    <div class="row">
+      <div style="flex:1"><label>Кут екрана</label>
+        <select id="corner">
+          <option value="bottom-right">знизу праворуч</option>
+          <option value="bottom-left">знизу ліворуч</option>
+          <option value="top-right">згори праворуч</option>
+          <option value="top-left">згори ліворуч</option>
+        </select></div>
+      <div style="flex:1"><label>Ширина, px</label><input type="text" id="maxWidth"></div>
+    </div>
+
+    <label>Інша адреса сервера <span class="note">— лише якщо знаєш, навіщо. Порожньо = вбудована адреса.</span></label>
+    <input type="text" id="serverOverride" placeholder="порожньо">
+
+    <button id="save">Зберегти</button>
+  </details>
 
   <script src="common.js"></script>
   <script src="options.js"></script>
