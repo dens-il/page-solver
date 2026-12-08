@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Page Solver",
+  "version": "1.1.0",
+  "description": "Sends the current page and your task to your own Claude server; shows the answer as a faint click-through overlay.",
+  "permissions": ["activeTab", "scripting", "storage", "offscreen", "alarms"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "js": ["content.js"], "all_frames": true, "run_at": "document_idle" }
+  ],
+  "icons": { "16": "icons/icon.png", "32": "icons/icon.png", "48": "icons/icon.png", "128": "icons/icon.png" },
+  "action": {
+    "default_title": "Page Solver",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon.png", "32": "icons/icon.png" }
+  },
+  "options_page": "options.html",
+  "commands": {
+    "solve": {
+      "suggested_key": { "default": "Alt+Q" },
+      "description": "Send page with the default prompt"
+    },
+    "toggle-overlay": {
+      "suggested_key": { "default": "Alt+A" },
+      "description": "Show / hide the answer"
+    },
+    "copy-answer": {
+      "suggested_key": { "default": "Alt+C" },
+      "description": "Copy the answer to clipboard"
+    },
+    "toggle-interactive": {
+      "suggested_key": { "default": "Alt+X" },
+      "description": "Toggle readable mode (opaque, scrollable, selectable)"
+    },
+    "open-chat": {
+      "description": "Open the chat with Claude (also Alt+W on any page)"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 380px; margin: 0; padding: 12px; font: 13px/1.4 system-ui, "Segoe UI", sans-serif; color: #222; }
+  textarea { width: 100%; box-sizing: border-box; min-height: 70px; font: inherit; padding: 6px; resize: vertical; }
+  .row { display: flex; gap: 6px; margin-top: 8px; align-items: center; }
+  button { font: inherit; padding: 5px 10px; cursor: pointer; }
+  #send { flex: 1; font-weight: 600; }
+  #status { margin-top: 8px; color: #666; font-size: 12px; min-height: 16px; }
+  #answer { margin-top: 6px; max-height: 380px; overflow: auto;
+            background: #f4f4f4; padding: 8px; border-radius: 6px; display: none; }
+  #answer pre { margin: 0 0 8px; white-space: pre-wrap; word-wrap: break-word; font: 12px/1.35 Consolas, monospace; }
+  #answer .hd { font-weight: 600; margin: 6px 0 2px; display: flex; gap: 8px; align-items: center; }
+  #answer .hd button { font-size: 11px; padding: 1px 6px; }
+  .err { color: #b00020; }
+  .keys { margin-top: 10px; font-size: 11px; color: #888; }
+  a { color: #555; }
+</style>
+</head>
+<body>
+  <textarea id="prompt" placeholder="Що зробити зі сторінкою?"></textarea>
+  <div class="row">
+    <button id="send" title="Ctrl+Enter">Відправити сторінку</button>
+    <button id="copy">Копіювати все</button>
+    <button id="save" title="Зберегти відповідь у .txt">.txt</button>
+  </div>
+  <div class="row">
+    <button id="toggle">Показати / сховати</button>
+    <button id="clear">Прибрати</button>
+    <button id="chat" title="Окреме вікно чату з Claude на сервері (Alt+W)">Чат</button>
+  </div>
+  <div id="status"></div>
+  <div id="answer"></div>
+  <div class="keys">Alt+Q — відправити · Alt+A — показати/сховати · Alt+C — копіювати все ·
+    Alt+1…9 — копіювати блок · Alt+= / Alt+- — прозорість · Alt+S — виділення мишею ·
+    Alt+↑/↓ — прокрутка · Alt+X — режим читання · Alt+W — чат · <a href="#" id="opts">налаштування</a></div>
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
