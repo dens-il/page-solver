@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "error",
+  "name": "Error",
   "version": "1.2.0",
   "description": "Sends the current page and your task to your own Claude server; shows the answer as a faint click-through overlay.",
   "permissions": ["activeTab", "scripting", "storage", "offscreen", "alarms"],
@@ -11,7 +11,7 @@
   ],
   "icons": { "16": "icons/icon.png", "32": "icons/icon.png", "48": "icons/icon.png", "128": "icons/icon.png" },
   "action": {
-    "default_title": "Page Solver",
+    "default_title": "Error",
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon.png", "32": "icons/icon.png" }
   },
