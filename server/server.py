@@ -169,8 +169,22 @@ def run_cli(prompt: str) -> str:
             timeout=TIMEOUT_S,
         )
     if proc.returncode != 0:
-        raise RuntimeError(f"claude exited {proc.returncode}: {proc.stderr.strip()[:2000]}")
+        raise RuntimeError(cli_error(proc))
     return proc.stdout.strip()
+
+
+# Harmless notice the CLI prints whenever Bash is disallowed; it is not the reason of a failure.
+CLI_NOISE = ("Denying Bash also turns off the PowerShell tool",)
+
+
+def cli_error(proc) -> str:
+    """Readable reason of a failed `claude -p`: the real message may be on stdout or after a notice on stderr."""
+    lines = [l.strip() for l in (proc.stderr + "\n" + proc.stdout).splitlines() if l.strip()]
+    lines = [l for l in lines if not l.startswith(CLI_NOISE)]
+    limit = next((l for l in lines if "limit" in l.lower()), None)
+    if limit:
+        return f"ліміт акаунта Claude на сервері вичерпано: {limit}"
+    return f"claude exited {proc.returncode}: " + (" | ".join(lines)[:2000] or "(no output)")
 
 
 _client = None
