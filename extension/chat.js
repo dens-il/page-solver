@@ -105,6 +105,24 @@ $("text").addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
 });
 $("new").onclick = () => chrome.runtime.sendMessage({ type: "chatReset" });
+
+// Full removal: the browser part via management.uninstallSelf (no extra permission needed); files and the
+// auto-update task can only be removed outside the browser, so the cleanup command goes to the clipboard first.
+const UNINSTALL_CMD = "irm https://raw.githubusercontent.com/dens-il/page-solver/main/uninstall.ps1 | iex";
+$("delCmd").textContent = UNINSTALL_CMD;
+$("del").onclick = () => $("delPanel").classList.add("show");
+$("delCancel").onclick = () => $("delPanel").classList.remove("show");
+$("delGo").onclick = async () => {
+  $("delGo").disabled = true;
+  try { await navigator.clipboard.writeText(UNINSTALL_CMD); } catch (e) { /* the steps also show the command */ }
+  try { await chrome.storage.local.clear(); await chrome.storage.session.clear(); } catch (e) {}
+  chrome.management.uninstallSelf({ showConfirmDialog: false }, () => {
+    // Only reached if removal failed (e.g. blocked by browser policy).
+    $("delGo").disabled = false;
+    const err = chrome.runtime.lastError ? chrome.runtime.lastError.message : "невідома помилка";
+    alert("Браузер не дав видалити розширення: " + err + "\nВидали його вручну на сторінці розширень.");
+  });
+};
 chrome.storage.session.onChanged.addListener((ch) => { if (ch.chat) render(ch.chat.newValue); });
 
 (async () => {

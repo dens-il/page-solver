@@ -32,6 +32,18 @@
   .row { display: flex; gap: 8px; align-items: center; font-size: 12px; color: #9aa0a6; }
   .row .grow { flex: 1; }
   label { display: flex; gap: 5px; align-items: center; cursor: pointer; }
+  #del { border-color: #6b3a3a; color: #ffb4ab; }
+  #del:hover { background: #3a2626; }
+  #delPanel { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.72); align-items: center; justify-content: center; padding: 16px; }
+  #delPanel.show { display: flex; }
+  .dlg { background: #232427; border: 1px solid #4a4d52; border-radius: 10px; padding: 14px 16px; max-width: 460px; }
+  .dlg h3 { margin: 0 0 8px; font-size: 14px; color: #ffb4ab; }
+  .dlg ol { margin: 6px 0 10px; padding-left: 20px; }
+  .dlg li { margin-bottom: 5px; }
+  .dlg code { background: #111214; padding: 1px 5px; border-radius: 4px; font: 12px Consolas, monospace; }
+  .dlg .row { justify-content: flex-end; margin-top: 10px; }
+  #delGo { background: #7a2e2e; border-color: #a04040; color: #fff; }
+  #delGo:hover { background: #8e3636; }
 </style>
 </head>
 <body>
@@ -39,6 +51,7 @@
     <span id="conn">⋯</span>
     <span class="grow" id="pageInfo"></span>
     <button id="new" title="Почати нову розмову">Нова</button>
+    <button id="del" title="Повністю видалити розширення з цього ПК">Видалити</button>
   </div>
   <div id="log"></div>
   <div class="input">
@@ -47,6 +60,22 @@
       <label title="Додати до розмови текст вкладки, на якій ти зараз"><input type="checkbox" id="attach"> прикріпити поточну сторінку</label>
       <span class="grow"></span>
       <button id="send">Надіслати</button>
+    </div>
+  </div>
+  <div id="delPanel">
+    <div class="dlg">
+      <h3>Повністю видалити розширення?</h3>
+      <ol>
+        <li>Натисни <b>«Видалити повністю»</b>: розширення зникне з цього браузера, а команда очищення скопіюється.</li>
+        <li>Натисни <code>Win+R</code>, введи <code>powershell</code>, Enter, потім <code>Ctrl+V</code> і Enter.
+            Команда прибере папку <code>PageSolver</code> і завдання автооновлення.<br>
+            <code id="delCmd" style="user-select:all;display:inline-block;margin-top:4px;word-break:break-all"></code></li>
+        <li>Якщо розширення стоїть і в іншому браузері — там теж <code>Alt+W</code> → «Видалити».</li>
+      </ol>
+      <div class="row">
+        <button id="delCancel">Скасувати</button>
+        <button id="delGo">Видалити повністю</button>
+      </div>
     </div>
   </div>
   <script src="common.js"></script>

@@ -47,6 +47,16 @@ irm https://raw.githubusercontent.com/dens-il/page-solver/main/install.ps1 | iex
 
 Якщо ПК стирає профіль після виходу — після входу знову крок 1–3 (~1 хв).
 
+**Повне видалення.** `Alt+W` → кнопка «Видалити» → «Видалити повністю»: розширення зникає з браузера, а в буфер
+копіюється команда очищення. Далі `Win+R` → `powershell` → `Ctrl+V` → Enter — вона прибирає папку
+`%USERPROFILE%\PageSolver` і завдання автооновлення (без прав адміністратора):
+
+```powershell
+irm https://raw.githubusercontent.com/dens-il/page-solver/main/uninstall.ps1 | iex
+```
+
+Якщо розширення стоїть і в Chrome, і в Edge — кнопку «Видалити» натиснути в кожному.
+
 ## Хоткеї
 
 | Клавіші | Дія |
